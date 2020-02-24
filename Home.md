@@ -5,6 +5,7 @@ This wiki is used to share and publish additional information about the node sof
 Note that this repository only covers the node software. For information about the Bitcoin SV specification and protocols, please see https://wiki.bitcoinsv.io/.
 
 # Known Issues
-* [GLIBC version 2.18 not found]
+* [[GLIBC version 2.18 not found]]
+
 
 
