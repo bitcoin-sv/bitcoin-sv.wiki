@@ -2,7 +2,7 @@ Versions 1.0.0 and higher of the Bitcoin SV node implementation require GLIBC ve
 
 Systems affected include:
 * Ubuntu 16.04
-* Centos 7
+* Centos 6 & 7
 
 The software will fail when started, producing an error message like this: `bitcoind: /lib64/libc.so.6: version GLIBC_2.25' not found (required by bitcoind)`.
 
