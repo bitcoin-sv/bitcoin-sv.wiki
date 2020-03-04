@@ -7,5 +7,9 @@ Note that this repository only covers the node software. For information about t
 # Known Issues
 * [[GLIBC version 2.18 or 2.25 not found]]
 
+# Planned Changes
 
+Here is an incomplete list of functional changes to the node software that are planned. 
+
+## Short Term
 
