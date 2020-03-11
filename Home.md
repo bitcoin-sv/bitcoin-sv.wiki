@@ -12,4 +12,12 @@ Note that this repository only covers the node software. For information about t
 Here is an incomplete list of functional changes to the node software that are planned. 
 
 ## Short Term
+* fixes for the "safe mode" issue
+* static compilation of GLIBC to prevent GLIBC linking errors
+* increase the default maxscriptsize parameter
+
+## Long Term
+* remove support for Tor
+* remove the wallet
+* remove support for bloom filtering in the network protocol
 
