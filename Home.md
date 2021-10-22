@@ -5,6 +5,7 @@ This wiki is used to share and publish additional information about the node sof
 Note that this repository only covers the node software. For information about the Bitcoin SV specification and protocols, please see https://wiki.bitcoinsv.io/.
 
 * [[CentOS 7 not supported]]
+* [[Log messages about block 0000000000000000004626ff6e3b936941d341c5932ece4357eeccac44e6d56c]]
 
 # Older Issues
 * [[GLIBC version 2.18 or 2.25 not found]]
