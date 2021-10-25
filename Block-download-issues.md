@@ -13,3 +13,4 @@ banclientua=cashnodes.io
 banclientua=bch-bu-seeder
 banclientua=btc-seeder
 ```
+A future version of the Bitcoin SV node software will contain something like as a default setting.
