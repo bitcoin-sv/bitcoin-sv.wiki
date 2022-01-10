@@ -1,0 +1,206 @@
+**Contents**
+
+*   1 [Blocks from BCH or BTC nodes](#Blocks-from-BCH-or-BTC-nodes)
+*   2 [Replay Protection](#Replay-Protection)
+*   3 [Out of memory](#Out-of-memory)
+*   4 [Block Withholding Attacks](#Block-Withholding-Attacks)
+*   5 [Unable to complete Initial Block Download (IBD)](#Unable-to-complete-Initial-Block-Download-IBD)
+    *   5.1 [Configuration issues](#Configuration-issues)
+    *   5.2 [Inadequate Network Performance](#Inadequate-Network-Performance)
+    *   5.3 [Insufficient Disk Space](#Insufficient-Disk-Space)
+    *   5.4 [Insufficient Memory](#Insufficient-Memory)
+    *   5.5 [Using the -loadblock option to resolve download issues with specific block](#Using-the--loadblock-option-to-resolve-download-issues-with-specific-block)
+*   6 [Docker scripts for SV node](#Docker-scripts-for-SV-node)
+*   7 ["Missing" Transactions](#Missing-Transactions)
+*   8 [Block Errors](#Block-Errors)
+    *   8.1 [Database errors](#Database-errors)
+*   9 [Pruning](#Pruning)
+*   10 [Data transactions rejected because it exceeds CHECKSIG limit.](#Data-transactions-rejected-because-it-exceeds-CHECKSIG-limit)
+*   11 [Safe Mode](#Safe-Mode)
+*   12 [Warnings](#Warnings)
+*   13 [Minimum Fees](#Minimum-Fees)
+*   14 [Bug Bounty for Website](#Bug-Bounty-for-Website)
+
+Blocks from BCH or BTC nodes
+----------------------------
+
+If a node connects to a non-BSV node, it may receive a non-BSV block. That is not desirable but does not cause any fatal issues.  To get information about connected nodes,  type the following at the command line: 
+
+bitcoin-cli getpeerinfo
+
+Processing these blocks may pollute the log file with message that may distract from any real problem. The following 'error' message resulted from processing a BCH block on a BSV node.
+
+`Block 0000000000000000004626ff6e3b936941d341c5932ece4357eeccac44e6d56c at height 556767 violates TTOR order. InvalidChainFound: invalid block=0000000000000000004626ff6e3b936941d341c5932ece4357eeccac44e6d56c height=556767 log2_work=87.722566 date=2018-11-15 18:02:16`
+
+and also
+
+2021-10-22 11:03:54 \[msghand\] ERROR: AcceptBlockHeader: block 0000000000000000004626ff6e3b936941d341c5932ece4357eeccac44e6d56c is marked invalid,  
+2021-10-22 11:03:54 \[msghand\] ERROR: invalid header received,
+
+As of 1.0.10, SV nodes will refuse connections to non-BSV nodes. Please see the _banclieanua_ config option.
+
+Prior to 1.0.10, the node can be configured to refuse connections to BCH nodes by adding the following lines to the config file.
+
+banclientua=bitcoin-cash-seeder  
+banclientua=bcash  
+banclientua=Bitcoin ABC  
+banclientua=Bitcoin Cash Node  
+banclientua=bch-bu-seeder  
+banclientua=[cashnodes.io](http://cashnodes.io)
+
+See also Replay 'Protection' below.
+
+Replay Protection
+-----------------
+
+> We are evaluating options and consulting with Bitcoin SV miners, businesses, and the community on the approach and technical solution for adding Replay Protection to Bitcoin SV. We hope to have a proposal soon and will keep you informed.
+
+Out of memory
+-------------
+
+If a node runs out of memory, the OS will kill the node process. To check if this is the case, check the syslog file for an entry such as that below.
+
+/var/log/syslog:Jan 17 20:08:16 ubuntu kernel: \[95858.667098\] Out of memory: Killed process 3502 (main) total-vm:11606368kB, anon-rss:4790248kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:12492kB oom\_score\_adj:0
+
+Block Withholding Attacks
+-------------------------
+
+The BSV blockchain has experienced attacks in the past, however measures are now in place to respond to these attacks. Further information can be found at [http://bitcoinsv.io](http://bitcoinsv.io).
+
+Unable to complete Initial Block Download (IBD)
+-----------------------------------------------
+
+See [https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues](https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues)
+
+Most issues related to IBD are the result of insufficiently powerful system, not enough available disk space, or configuration issues.
+
+### Configuration issues
+
+*   Check the excessiveblocksize is up-to date (current recommendation is 10GB = 10000000000). If the node receives a block in excess of the excessiveblocksize, the node will regard the block as invalid and it will not be added to the blockchain. The IBD (Initial Block Download) will not progress passed this block. Following log message is emitted under this condition:  
+        **Message:** 'Fatal error servicing streams: Bad header format: Oversized header detected, banning peer=...'  
+    Note that this is a generic log entry for oversized messages. 
+
+### Inadequate Network Performance
+
+The node (1.0.9 and below) has a hard-coded timeout for block downloads (10 mins). If a block cannot be downloaded in that time, the download times out and fails.   
+Version 1.0.10 adds a new parameter **_blockdownloadtimeoutbasepercent_\=<% of 10 minutes> **which allows to extend the downloading time.  
+A 4GB block requires both the source server and the network to sustain at least 56MB per second per connection. On rare occasions a new block may not found for 30 minutes or more. In that case, the size of the block will be roughly 3x the size of a standard block. If 4GB blocks become the norm, the source server _and_ network may need to sustain at least 168MB per second per connection. If your system does not meet that requirement, your node may timeout during IBD
+
+### Insufficient Disk Space
+
+The node (1.0.10 and below) uses separate threads to (a) download blocks over the network, and (b) validate the downloaded blocks. On some systems, the thread downloading the blocks may race ahead of validation, and as a result the amount of blocks on disk may exceed any pruning setting.
+
+### Insufficient Memory
+
+The node (1.0.10 and below) can under some circumstances uses up to 3x the amount of memory used by a single incoming block. This behaviour manifests itself as a short-lived memory usage spike.  
+If your node crashes and does not produce a core dump (even though configured to do so), check /var/log/syslog to see if the process ran out of memory and was terminated by the OS.
+
+### Using the -loadblock option to resolve download issues with specific block
+
+If you have access to another working node and your download fails at a specific block height, it is possible to copy the blkXXXXX.dat file for the specific block across to you local block repository and use the -loadblock configuration option to get the node to load the version of the block stored locally on disk rather than perform a download over the network. Note that you need to ensure that you trust the source of your blkXXXXX.dat files.  See bitcoind help for more information.
+
+Docker scripts for SV node
+--------------------------
+
+Docker script are available at [https://github.com/bitcoin-sv/docker-sv](https://github.com/bitcoin-sv/docker-sv). Non-standard docker scripts are not supported.  
+
+"Missing" Transactions
+----------------------
+
+If a node is low on memory, the node may evict a transaction from the mempool and replace it with a transaction with higher fees. Eviction means that transaction is lost and must be resubmitted to the node.
+
+Eviction should generate an _zmqpubdiscardedfrommempool_ notification.
+
+If a transaction is evicted and MEMPOOL logging is enabled, a message like the following should be present in the logfile of the node to which the transaction was sent (not always available).
+
+```
+    "Removed <ID> txn, rolling minimum fee bumped to <n>"
+```
+
+The mempool limits can be adjusted using the maxmempool and maxmempoolsizedisk config options (not recommended)
+
+Block Errors
+------------
+
+### Database errors
+
+See [https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97)
+
+Pruning
+-------
+
+The node (1.0.10 and below) may not obey pruning target during IBD (this is currently by design). 
+
+The following points need to be considered:
+
+*   The node will keep at least 288 blocks no matter what the pruning settings is.
+*   Pruning is incompatible with configuration -txindex=1 and -rescan.
+*   Reverting -txindex=1 or -rescan will only take effect after restarting the node which in this case will repeat the whole IBD process from scratch.
+
+**'ERROR: GetDiskBlockStreamReader(CDiskBlockPos&): OpenBlockFile failed for CBlockDiskPos(nFile=-1, nPos=0)'**
+
+This error message is generated when an RPC is attempting to retrieve a pruned block (i.e. not available to the node).
+
+Data transactions rejected because it exceeds CHECKSIG limit.
+-------------------------------------------------------------
+
+Transaction can be used to save arbitrary data to the blockchain; the potentially binary data is placed in the script behing an OP\_RETURN. i.e. the script for a data transaction looks like
+
+OP\_FALSE OP\_RETURN <arbitrary binary data>
+
+This works fine most of the time however during validation of the submitted transaction, the script interpreter checks that the total number of OP\_CHECKSIG, OP\_CHECKSIGVERIFY, OP\_CHECKMULTISIG, OP\_CHECKMULTISIGVERIFY does not exceed the _**maxtxsigopscountspolicy**_ limit. (There is no consensus limit)  
+The default value for _**maxtxsigopscountspolicy**_ is INT32\_MAX (over 4 billion) so if a transaction fails the CHECKSIG limit, the _**maxtxsigopscountspolicy**_ has almost certainly been changed. The user should use the getsettings RPC to determine the value for this config option.
+
+If a node has set a particularly low value for _**maxtxsigopscountspolicy**_ and it rejecting a data transaction because of the check, it is possible switch off the counting of CHECKSIG opcodes after the OP\_RETURN by including a OP\_INVALIDOPCODE at the start of the data. i.e. the script for the data transaction would looks like
+
+OP\_FALSE OP\_RETURN OP\_INVALIDOPCODE <arbitrary binary data>
+
+Safe Mode
+---------
+
+If a node believes it has detected a potential attack, the node will enter safe mode, and the wallet RPCs (e.g. getbalance) will be disabled as a protective measure. At this point a miner should stay alert and be prepared for manual intervention. He may be required to invalidate an attackers block for e.g. It is possible but not advisable to disable safe mode at this point. Please consult the [https://bitcionsv.io](https://bitcionsv.io) documentation about safe mode.
+
+Warnings
+--------
+
+Warnings in the log file are provided for informational and diagnostic purposes (e.g. needed to help with debugging). They do not necessarily indicate that corrective action needs to be taken.  None of the warnings below require corrective action.  
+  
+
+*   _'Failed to open mempool file from disk. Continuing with empty mempool and transaction database'_  
+    The mempool could not be synced at startup, typically as a result of improper shutdown (e.g. OOM). In this case the node will start with an empty mempool and request the missing transactions.
+
+*   _'Messages regarding misbehaving peers...'_  
+    Banning misbehaving peers is an important part of normal operation. Often, the misbehaving node is a BCH node.
+
+*   _'Found invalid chain at least ~6 blocks longer than our best chain'_  
+    Forks emerge naturally as competing blocks from different miners arrive at different nodes at different times. However the network will eventually agree on the best chain,  
+    Forks can also arise from 51% attacks which are generally forks (secretly produced without announcing them at first) that are much longer than those arising as a result of normal competition amongst miners.  
+    The 'invalid chain' message above indicates that there is a fork where the competing chains differ in length by at least 6 blocks.  
+      
+    
+*   _'The network does not agree...'_  
+    Occasionally different nodes will have different best chaintips and these differing blocks will have the same parent block. This is a situation where different chains compete and the consensus mechanism will take care that the longer best chain will prevail.  
+      
+    
+*   _'<n> of last 100 blocks have unexpected version'_  
+    The “standard” version of a block header is 02000000 but most miners use ASICBoost which uses extra bytes in the version field as a nonce.
+
+Minimum Fees
+------------
+
+The minimum fee needed to send a transaction depends on many circumstances and to complicate matters, it is adjusted dynamically. This becomes an issue for a miner when his fees are adjusted upwards due to his node running out of memory. The node will evict transactions and increase the fees automatically to stay afloat in this case. Further consideration points:
+
+*   Both, relay fees and mining fees can be configured separately by each miner individually.
+*   Consolidation Transactions and Donation Transactions to miners are free.
+*   Different miners may choose different settings that determine what is considered a consolidation factor and what not.
+
+The sender of a transaction may choose to use mAPI to negotiate guaranteed fees.
+
+See [Bitcoin SV’s transaction fee economy: Guidance for miners and application developers](https://bitcoinsv.io/2020/05/18/bitcoin-svs-transaction-fee-economy-guidance-for-miners-and-application-developers/)
+
+Bug Bounty for Website
+----------------------
+
+> The Bitcoin SV Bug Bounty Program only applies to the code for the Bitcoin SV full node implementation.  There is no bug bounty for the website ([bitcoinsv.io](http://bitcoinsv.io/)).   
+> 
+> We certainly appreciate any found vulnerability on the website being reported to us. But as we use largely off the shelf products for the website and the website is informational in nature (and is not the implementing code for Bitcoin SV), the Bug Bounty Program does not apply to the website.
