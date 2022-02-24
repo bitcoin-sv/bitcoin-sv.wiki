@@ -9,3 +9,7 @@ This wiki is used to share and publish additional information about the node sof
     *   [[Platforms|Platforms]]
 
 Note that this repository only covers the node software. For information about the Bitcoin SV specification and protocols, please see [https://wiki.bitcoinsv.io/](https://wiki.bitcoinsv.io/).
+
+Following parameters can be specified on the commandline or the bitcoin configuration file
+
+*   [[Configuration Home|configuration-home]]
