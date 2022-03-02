@@ -90,6 +90,8 @@ A 4GB block requires both the source server and the network to sustain at least 
 
 The node (1.0.10 and below) uses separate threads to (a) download blocks over the network, and (b) validate the downloaded blocks. On some systems, the thread downloading the blocks may race ahead of validation, and as a result the amount of blocks on disk may exceed any pruning setting.
 
+  
+
 ### Insufficient Memory
 
 The node (1.0.10 and below) can under some circumstances uses up to 3x the amount of memory used by a single incoming block. This behaviour manifests itself as a short-lived memory usage spike.  
@@ -129,6 +131,8 @@ See [https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-
 Pruning
 -------
 
+The node storage requirements can be reduced by enabling pruning - the node then attempts to keep storage below the specified value (in MB) by only keeping the newest blocks on disk. If pruning is enabled, the _pruneblockchain_ RPC function can be called to delete specific blocks.
+
 The node (1.0.10 and below) may not obey pruning target during IBD (this is currently by design). 
 
 The following points need to be considered:
@@ -136,10 +140,18 @@ The following points need to be considered:
 *   The node will keep at least 288 blocks no matter what the pruning settings is.
 *   Pruning is incompatible with configuration -txindex=1 and -rescan.
 *   Reverting -txindex=1 or -rescan will only take effect after restarting the node which in this case will repeat the whole IBD process from scratch.
+*   If pruning is enabled, getdata and getblock RPC may fail as they may attempt to access a block that is no longer available.  
+    **'ERROR: GetDiskBlockStreamReader(CDiskBlockPos&): OpenBlockFile failed for CBlockDiskPos(nFile=-1, nPos=0)'  
+    **This error message is generated when an RPC is attempting to retrieve a pruned block (i.e. not available to the node).
+*   pruning is disabled by default.
+*   There is no recommended value for -prune. Node operator should assume that blocks may exceed 4GB in size when choosing a value for -prune
 
-**'ERROR: GetDiskBlockStreamReader(CDiskBlockPos&): OpenBlockFile failed for CBlockDiskPos(nFile=-1, nPos=0)'**
+The possible settings for pruning are:
 
-This error message is generated when an RPC is attempting to retrieve a pruned block (i.e. not available to the node).
+\-prune=<n>  
+0 = disable pruning blocks,  
+1 = allow manual pruning via RPC  
+n = automatically prune block files to stay under the specified target size in MB
 
 Data transactions rejected because it exceeds CHECKSIG limit.
 -------------------------------------------------------------
