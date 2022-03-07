@@ -11,14 +11,54 @@ filelink = re.sub("-","",filename)  # confluence file links
 filelink = re.sub(".md$","",filelink)
 #sys.stderr.write("filelink:" + filelink + '\n')
 
+
+targets = {}
+
 with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
-  
+ 
+    skipping_code_block = False
     for line in f:
 
-        #sys.stderr.write(line)
         line = re.sub(r"\n", "", line)
 
+        #
+        #skip formulas and lines that alreay contain an anchor
+        #
+
+        if line.startswith(r'```'):
+            if skipping_code_block:
+                skipping_code_block = False
+            else:
+                skipping_code_block = True
+
+        if skipping_code_block:
+            print(line)
+            continue
+
+        if r'`' in line or r'-wiki-anchor' in line:
+            print(line)
+            continue
+
+        #
+        # replace greater than less than
+        #
+
+        line = re.sub(r'[<]', '&lt;',line)
+        line = re.sub(r'[>]', '&gt;',line)
+
+        #
+        #add anchor to target
+        #
+
+        if line in targets:
+            line = line + r'<a id=' + targets[line] + r'></a>'
+
+
+
+        #
         # replace '+' with '-' in file names
+        #
+
         while True:
             line2 = re.sub(
                 r"(/display/BSV/[^)]+)[+]",
@@ -29,7 +69,9 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
                 break;
             line = line2
 
+        #
         # replace relative or confluence url with github url
+        #
         line = re.sub(
             r"[\[]([^]]+)[\]][(].*[/]display/BSV/([^)]+)[)]",
             r"[[\1|\2]]",
@@ -38,25 +80,41 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
 
         # remove
         # replace confluence header links with github header links to fix the TOC
-        toc_entry = re.search( r"[\[]([^]]+)[\]][(][#]"+ filelink + "-(.+)[)]", line)
+        toc_entry = re.search( r"[\[]([^]]+)[\]][(][#]"+ filelink + r"-(.+)[)]", line)
         if toc_entry:
             g = toc_entry.groups()
             s = g[0]
             t = re.sub(' ','',s)
+            tt = re.sub(r'\\', '', s)
             #sys.stderr.write('\n')
             #sys.stderr.write("s:" + s + '\n')
             #sys.stderr.write("t:" + t + '\n')
-            # if this is something like [foo bar](#page-foobar)
+            #sys.stderr.write("g:" + g[1] + '\n')
+            # if this is something like [foo bar](#page-foo-bar)
             # then convert it to [foo bar](#foo-bar)
-            if t == g[1]:
+            if tt == g[1]:
                 #sys.stderr.write("s:" + s +  '\n')
                 t = re.sub(' ','-',s)
                 #sys.stderr.write("s:" + s +  '\n')
                 #sys.stderr.write("t:" + t +  '\n')
-                t = re.sub('[^0-9^a-z^A-Z^-]','',t)
+                #t = re.sub(r'=.*','', t)
+                #s = re.sub(r'=.*','',s)
+                t = re.sub(r'[^0-9^a-z^A-Z^-]','',t)
+                t = re.sub('^-','',t)
+                t = t + '-wiki-anchor'
                 #sys.stderr.write("t:" + t +  '\n')
                 line = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [{}](#{})".format(s,t), line)
                 #sys.stderr.write("line:" + line + '\n')
+                targets[s] = t
 
-        print (line)
+        #all_lines.append(line)
+        print(line)
+
+#with open(filename, 'w') as f:
+    #f.seek(0)
+    #n = len(all_lines)
+    #for i,line in enumerate(all_lines):
+#
+        #f.write(line)
+        #f.write('\n')
 

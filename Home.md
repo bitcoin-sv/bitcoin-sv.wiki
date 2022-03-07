@@ -6,10 +6,17 @@ This wiki is used to share and publish additional information about the node sof
 *   [[Node Knowledge Base|Node-Knowledge-Base]]
     *   [[Data required by Support|Data-required-by-Support]]
     *   [[How to fix block database errors when running a BSV node|How-to-fix-block-database-errors-when-running-a-BSV-node]]
+    *   [[Node Configuration|Node-Configuration]]  
+        *   [[Consensus-Limits|Consensus-Limits]]
+        *   [[Fee-Options|Fee-Options]]
+        *   [[Mempool-Options|Mempool-Options]]
+        *   [[RPC|RPC]]
+        *   [[Wallet|Wallet]]
+        *   [[ZMQ-Options|ZMQ-Options]]
+        *   [[MinerID Options|MinerID-Options]]
+        *   [[Double Spend Detection|Double-Spend-Detection]]
+        *   [[Relaying Options|Relaying-Options]]
+        *   [[Other Configuration Options|Other-Configuration-Options]]
     *   [[Platforms|Platforms]]
 
 Note that this repository only covers the node software. For information about the Bitcoin SV specification and protocols, please see [https://wiki.bitcoinsv.io/](https://wiki.bitcoinsv.io/).
-
-Following parameters can be specified on the commandline or the bitcoin configuration file
-
-*   [[Configuration Home|configuration-home]]

@@ -1,11 +1,11 @@
-*   1 [Supported Platforms](#Supported-Platforms)
-*   2 [Platform Related Issues](#Platform-Related-Issues)
-    *   2.1 [CentOS 7](#CentOS-7)
-        *   2.1.1 [The released bitcoind binary will not run on CentOS 7 (or Ubuntu 16.04)](#The-released-bitcoind-binary-will-not-run-on-CentOS-7-or-Ubuntu-1604)
-        *   2.1.2 [boost update is not compatible with CentOS 7 runtime on default kernel](#boost-update-is-not-compatible-with-CentOS-7-runtime-on-default-kernel)
-    *   2.2 [Mac OS](#Mac-OS)
-        *   2.2.1 [Autotools build fails on mac because of missing dependency on GetRand() in libconsensus](#Autotools-build-fails-on-mac-because-of-missing-dependency-on-GetRand-in-libconsensus)
-    *   2.3 [FreeBSD](#FreeBSD)
+*   1[Supported Platforms](#Platforms-SupportedPlatforms)
+*   2[Platform Related Issues](#Platforms-PlatformRelatedIssues)
+    *   2.1[CentOS 7](#Platforms-CentOS7)
+        *   2.1.1[The released bitcoind binary will not run on CentOS 7 (or Ubuntu 16.04)](#Platforms-ThereleasedbitcoindbinarywillnotrunonCentOS7(orUbuntu16.04))
+        *   2.1.2[boost update is not compatible with CentOS 7 runtime on default kernel](#Platforms-boostupdateisnotcompatiblewithCentOS7runtimeondefaultkernel)
+    *   2.2[Mac OS](#Platforms-MacOS)
+        *   2.2.1[Autotools build fails on mac because of missing dependency on GetRand() in libconsensus](#Platforms-AutotoolsbuildfailsonmacbecauseofmissingdependencyonGetRand()inlibconsensus)
+    *   2.3 [FreeBSD](#FreeBSD-wiki-anchor)
 
 Supported Platforms
 ===================
@@ -52,7 +52,7 @@ However specific problems are discussed below
 
 ### The released bitcoind binary will not run on CentOS 7 (or Ubuntu 16.04)
 
-This has been the case since the v0.2.2 release. Resolved in 1.0.8 (std::thread\_local replaced by boost::thread\_specific\_ptr<>)
+This has been the case since the v0.2.2 release. Resolved in 1.0.8 (std::thread\_local replaced by boost::thread\_specific\_ptr&lt;&gt;)
 
 ### boost update is not compatible with CentOS 7 runtime on default kernel  
 
@@ -93,7 +93,7 @@ Mac OS is not a fully supported platform
 
 Affects versions prior to 1.0.7. Users are advised to move to a later versions of SV Node.
 
-FreeBSD
+FreeBSD<a id=FreeBSD-wiki-anchor></a>
 -------
 
 FreeBSD is not a supported platform. The following advice has been received and may be of assistance, but we make no claims about correctness and do not take any responsibility for any damage arising from its use.
@@ -101,8 +101,8 @@ FreeBSD is not a supported platform. The following advice has been received and 
 *   Must use GCC (I used GCC 11, installed from packages).
 *   Must link executables 'gcc11' and 'g++11' to 'gcc' and 'g++' respectively (eg "ln /usr/local/bin/gcc11 /usr/local/bin/gcc"), because some parts of the make process use a hardcoded compiler name, ignoring CC/CXX variables. An alternative is to manually edit the make files.
 *   Boost must be compiled from scratch (source) with GCC 11. Prebuilt 1.72 FreeBSD package, presumably compiled with CLANG, causes link error.
-*   Add #include <mutex> in txn\_recent\_rejects.cpp
-*   Add #include <mutex> in txn\_util.h
+*   Add #include &lt;mutex&gt; in txn\_recent\_rejects.cpp
+*   Add #include &lt;mutex&gt; in txn\_util.h
 *   Change vmtouch.cpp to fix error: invalid conversion from 'unsigned char\*' to 'char\*' \[nb I have not reviewed code safety or regression implications of this cast\]
 
 ```

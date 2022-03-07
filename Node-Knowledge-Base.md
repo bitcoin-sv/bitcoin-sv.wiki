@@ -1,25 +1,25 @@
 **Contents**
 
-*   1 [Blocks from BCH or BTC nodes](#Blocks-from-BCH-or-BTC-nodes)
-*   2 [Replay Protection](#Replay-Protection)
-*   3 [Out of memory](#Out-of-memory)
-*   4 [Block Withholding Attacks](#Block-Withholding-Attacks)
-*   5 [Unable to complete Initial Block Download (IBD)](#Unable-to-complete-Initial-Block-Download-IBD)
-    *   5.1 [Configuration issues](#Configuration-issues)
-    *   5.2 [Inadequate Network Performance](#Inadequate-Network-Performance)
-    *   5.3 [Insufficient Disk Space](#Insufficient-Disk-Space)
-    *   5.4 [Insufficient Memory](#Insufficient-Memory)
-    *   5.5 [Using the -loadblock option to resolve download issues with specific block](#Using-the--loadblock-option-to-resolve-download-issues-with-specific-block)
-*   6 [Docker scripts for SV node](#Docker-scripts-for-SV-node)
-*   7 ["Missing" Transactions](#Missing-Transactions)
-*   8 [Block Errors](#Block-Errors)
-    *   8.1 [Database errors](#Database-errors)
-*   9 [Pruning](#Pruning)
-*   10 [Data transactions rejected because it exceeds CHECKSIG limit.](#Data-transactions-rejected-because-it-exceeds-CHECKSIG-limit)
-*   11 [Safe Mode](#Safe-Mode)
-*   12 [Warnings](#Warnings)
-*   13 [Minimum Fees](#Minimum-Fees)
-*   14 [Bug Bounty for Website](#Bug-Bounty-for-Website)
+*   1[Blocks from BCH or BTC nodes](#NodeKnowledgeBase-BlocksfromBCHorBTCnodes)
+*   2[Replay Protection](#NodeKnowledgeBase-ReplayProtection)
+*   3[Out of memory](#NodeKnowledgeBase-Outofmemory)
+*   4[Block Withholding Attacks](#NodeKnowledgeBase-BlockWithholdingAttacks)
+*   5[Unable to complete Initial Block Download (IBD)](#NodeKnowledgeBase-UnabletocompleteInitialBlockDownload(IBD))
+    *   5.1[Configuration issues](#NodeKnowledgeBase-Configurationissues)
+    *   5.2[Inadequate Network Performance](#NodeKnowledgeBase-InadequateNetworkPerformance)
+    *   5.3[Insufficient Disk Space](#NodeKnowledgeBase-InsufficientDiskSpace)
+    *   5.4[Insufficient Memory](#NodeKnowledgeBase-InsufficientMemory)
+    *   5.5[Using the -loadblock option to resolve download issues with specific block](#NodeKnowledgeBase-Usingthe-loadblockoptiontoresolvedownloadissueswithspecificblock)
+*   6[Docker scripts for SV node](#NodeKnowledgeBase-DockerscriptsforSVnode)
+*   7["Missing" Transactions](#NodeKnowledgeBase-"Missing"Transactions)
+*   8[Block Errors](#NodeKnowledgeBase-BlockErrors)
+    *   8.1[Database errors](#NodeKnowledgeBase-Databaseerrors)
+*   9 [Pruning](#Pruning-wiki-anchor)
+*   10[Data transactions rejected because it exceeds CHECKSIG limit.](#NodeKnowledgeBase-DatatransactionsrejectedbecauseitexceedsCHECKSIGlimit.)
+*   11[Safe Mode](#NodeKnowledgeBase-SafeMode)
+*   12 [Warnings](#Warnings-wiki-anchor)
+*   13[Minimum Fees](#NodeKnowledgeBase-MinimumFees)
+*   14[Bug Bounty for Website](#NodeKnowledgeBase-BugBountyforWebsite)
 
 Blocks from BCH or BTC nodes
 ----------------------------
@@ -53,7 +53,7 @@ See also Replay 'Protection' below.
 Replay Protection
 -----------------
 
-> We are evaluating options and consulting with Bitcoin SV miners, businesses, and the community on the approach and technical solution for adding Replay Protection to Bitcoin SV. We hope to have a proposal soon and will keep you informed.
+&gt; We are evaluating options and consulting with Bitcoin SV miners, businesses, and the community on the approach and technical solution for adding Replay Protection to Bitcoin SV. We hope to have a proposal soon and will keep you informed.
 
 Out of memory
 -------------
@@ -61,6 +61,8 @@ Out of memory
 If a node runs out of memory, the OS will kill the node process. To check if this is the case, check the syslog file for an entry such as that below.
 
 /var/log/syslog:Jan 17 20:08:16 ubuntu kernel: \[95858.667098\] Out of memory: Killed process 3502 (main) total-vm:11606368kB, anon-rss:4790248kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:12492kB oom\_score\_adj:0
+
+Please note that ZMQ notifications can cause out-of-memory issues if enabled without subscribers.  
 
 Block Withholding Attacks
 -------------------------
@@ -83,7 +85,7 @@ Most issues related to IBD are the result of insufficiently powerful system, not
 ### Inadequate Network Performance
 
 The node (1.0.9 and below) has a hard-coded timeout for block downloads (10 mins). If a block cannot be downloaded in that time, the download times out and fails.   
-Version 1.0.10 adds a new parameter **_blockdownloadtimeoutbasepercent_\=<% of 10 minutes> **which allows to extend the downloading time.  
+Version 1.0.10 adds a new parameter **_blockdownloadtimeoutbasepercent_\=&lt;% of 10 minutes&gt; **which allows to extend the downloading time.  
 A 4GB block requires both the source server and the network to sustain at least 56MB per second per connection. On rare occasions a new block may not found for 30 minutes or more. In that case, the size of the block will be roughly 3x the size of a standard block. If 4GB blocks become the norm, the source server _and_ network may need to sustain at least 168MB per second per connection. If your system does not meet that requirement, your node may timeout during IBD
 
 ### Insufficient Disk Space
@@ -128,10 +130,10 @@ Block Errors
 
 See [https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97)
 
-Pruning
+Pruning<a id=Pruning-wiki-anchor></a>
 -------
 
-The node storage requirements can be reduced by enabling pruning - the node then attempts to keep storage below the specified value (in MB) by only keeping the newest blocks on disk. If pruning is enabled, the _pruneblockchain_ RPC function can be called to delete specific blocks.
+The node storage requirements can be reduced by enabling pruning via the -prune configuration option The node then attempts to keep storage below the specified value (in MB) by only keeping the newest blocks on disk. If pruning is enabled, the _pruneblockchain_ RPC function can be called to delete specific blocks.
 
 The node (1.0.10 and below) may not obey pruning target during IBD (this is currently by design). 
 
@@ -148,7 +150,7 @@ The following points need to be considered:
 
 The possible settings for pruning are:
 
-\-prune=<n>  
+\-prune=&lt;n&gt;  
 0 = disable pruning blocks,  
 1 = allow manual pruning via RPC  
 n = automatically prune block files to stay under the specified target size in MB
@@ -158,21 +160,21 @@ Data transactions rejected because it exceeds CHECKSIG limit.
 
 Transaction can be used to save arbitrary data to the blockchain; the potentially binary data is placed in the script behing an OP\_RETURN. i.e. the script for a data transaction looks like
 
-OP\_FALSE OP\_RETURN <arbitrary binary data>
+OP\_FALSE OP\_RETURN &lt;arbitrary binary data&gt;
 
 This works fine most of the time however during validation of the submitted transaction, the script interpreter checks that the total number of OP\_CHECKSIG, OP\_CHECKSIGVERIFY, OP\_CHECKMULTISIG, OP\_CHECKMULTISIGVERIFY does not exceed the _**maxtxsigopscountspolicy**_ limit. (There is no consensus limit)  
 The default value for _**maxtxsigopscountspolicy**_ is INT32\_MAX (over 4 billion) so if a transaction fails the CHECKSIG limit, the _**maxtxsigopscountspolicy**_ has almost certainly been changed. The user should use the getsettings RPC to determine the value for this config option.
 
 If a node has set a particularly low value for _**maxtxsigopscountspolicy**_ and it rejecting a data transaction because of the check, it is possible switch off the counting of CHECKSIG opcodes after the OP\_RETURN by including a OP\_INVALIDOPCODE at the start of the data. i.e. the script for the data transaction would looks like
 
-OP\_FALSE OP\_RETURN OP\_INVALIDOPCODE <arbitrary binary data>
+OP\_FALSE OP\_RETURN OP\_INVALIDOPCODE &lt;arbitrary binary data&gt;
 
 Safe Mode
 ---------
 
 If a node believes it has detected a potential attack, the node will enter safe mode, and the wallet RPCs (e.g. getbalance) will be disabled as a protective measure. At this point a miner should stay alert and be prepared for manual intervention. He may be required to invalidate an attackers block for e.g. It is possible but not advisable to disable safe mode at this point. Please consult the [https://bitcionsv.io](https://bitcionsv.io) documentation about safe mode.
 
-Warnings
+Warnings<a id=Warnings-wiki-anchor></a>
 --------
 
 Warnings in the log file are provided for informational and diagnostic purposes (e.g. needed to help with debugging). They do not necessarily indicate that corrective action needs to be taken.  None of the warnings below require corrective action.  
@@ -194,7 +196,7 @@ Warnings in the log file are provided for informational and diagnostic purposes 
     Occasionally different nodes will have different best chaintips and these differing blocks will have the same parent block. This is a situation where different chains compete and the consensus mechanism will take care that the longer best chain will prevail.  
       
     
-*   _'<n> of last 100 blocks have unexpected version'_  
+*   _'&lt;n&gt; of last 100 blocks have unexpected version'_  
     The “standard” version of a block header is 02000000 but most miners use ASICBoost which uses extra bytes in the version field as a nonce.
 
 Minimum Fees
@@ -213,6 +215,6 @@ See [Bitcoin SV’s transaction fee economy: Guidance for miners and application
 Bug Bounty for Website
 ----------------------
 
-> The Bitcoin SV Bug Bounty Program only applies to the code for the Bitcoin SV full node implementation.  There is no bug bounty for the website ([bitcoinsv.io](http://bitcoinsv.io/)).   
-> 
-> We certainly appreciate any found vulnerability on the website being reported to us. But as we use largely off the shelf products for the website and the website is informational in nature (and is not the implementing code for Bitcoin SV), the Bug Bounty Program does not apply to the website.
+&gt; The Bitcoin SV Bug Bounty Program only applies to the code for the Bitcoin SV full node implementation.  There is no bug bounty for the website ([bitcoinsv.io](http://bitcoinsv.io/)).   
+&gt; 
+&gt; We certainly appreciate any found vulnerability on the website being reported to us. But as we use largely off the shelf products for the website and the website is informational in nature (and is not the implementing code for Bitcoin SV), the Bug Bounty Program does not apply to the website.

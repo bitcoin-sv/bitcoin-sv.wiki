@@ -162,7 +162,7 @@ Decoding each byte, with 1 added to each non-terminal byte, we’re left with: `
 
 Finally, summing all the terms together gives us the decoded number **780017**.  
 So the varint-encoded hexstring ‘aecc71’ decodes to the integer 780017, and vice versa.  
-An example implementation of encoding/decoding is included in the code reference below <sup id=”a2”>[2](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97#f2)</sup>.
+An example implementation of encoding/decoding is included in the code reference below &lt;sup id=”a2”&gt;[2](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97#f2)&lt;/sup&gt;.
 
 With that, we have all the knowledge we need to perform the manual pruning of the stale reference block.
 
@@ -170,11 +170,11 @@ With that, we have all the knowledge we need to perform the manual pruning of th
 
 The process is as follows:
 
-*   Filter <sup id=”a3”>[3](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97#f3)</sup> the leveldb kv entries for those which:
+*   Filter &lt;sup id=”a3”&gt;[3](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97#f3)&lt;/sup&gt; the leveldb kv entries for those which:
     *   represent blocks
     *   which reference disk files
     *   whose file number matches the missing nfile we want to prune
-*   And for each filtered entry, construct a new pruned value <sup id=”a4”>[4](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97#f4)</sup> with:
+*   And for each filtered entry, construct a new pruned value &lt;sup id=”a4”&gt;[4](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97#f4)&lt;/sup&gt; with:
     *   the hasData and hasUndo status flags unset and
     *   the optional nFile, nDataPos, and nUndoPos fields removed
 
