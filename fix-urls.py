@@ -9,10 +9,17 @@ import sys
 filename = sys.argv[1]
 filelink = re.sub("-","",filename)  # confluence file links
 filelink = re.sub(".md$","",filelink)
+
+lowername = re.sub(".md$","",filename)
+lowername = lowername.lower()
+
+nodeconfigurationfile = sys.argv[2]
+
 #sys.stderr.write("filelink:" + filelink + '\n')
 
 
 targets = {}
+indexlines = []
 
 with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
  
@@ -103,18 +110,23 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
                 t = re.sub('^-','',t)
                 t = t + '-wiki-anchor'
                 #sys.stderr.write("t:" + t +  '\n')
-                line = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [{}](#{})".format(s,t), line)
+                tmp_line = line
+                line = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [{}](#{})".format(s,t), tmp_line)
+                indexline = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [[{}]|{}#{}]]".format(s,lowername,t), tmp_line)
+                if r'[[\-' in indexline:
+                    indexline = re.sub('^[^[]*','',indexline)
+                    indexline = indexline + '  '
+                    indexlines.append(indexline)
+
                 #sys.stderr.write("line:" + line + '\n')
                 targets[s] = t
 
         #all_lines.append(line)
         print(line)
 
-#with open(filename, 'w') as f:
-    #f.seek(0)
-    #n = len(all_lines)
-    #for i,line in enumerate(all_lines):
-#
-        #f.write(line)
-        #f.write('\n')
+if indexlines:
+    with open(nodeconfigurationfile, 'a') as f:
+        for line in indexlines: 
+            f.write(line)
+            f.write('\n')
 

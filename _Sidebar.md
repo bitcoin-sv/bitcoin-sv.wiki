@@ -3,6 +3,7 @@
 *   [[Node Knowledge Base|Node-Knowledge-Base]]
     *   [[Data required by Support|Data-required-by-Support]]
     *   [[How to fix block database errors when running a BSV node|How-to-fix-block-database-errors-when-running-a-BSV-node]]
+    *   [[Node-Configuration-Index|Node-Configuration-Index]]
     *   [[Node Configuration|Node-Configuration]]  
         *   [[Consensus-Limits|Consensus-Limits]]
         *   [[Fee-Options|Fee-Options]]

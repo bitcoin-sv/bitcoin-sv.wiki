@@ -1,6 +1,8 @@
-Note that consensus rules must be honoured by all miners because otherwise this will lead to increased network load, unfair banning, selfish mining or even a fork in the worst case.
+**Definitions: Bitcoin Rules, Consensus Rules, Polies:**
 
-For e.g., transactions may be rejected according to local policies, but they need to be accepted during block verification according to consensus rules. A relaying peer may not be banned if not honouring the local policy as long as it honours the consensus limits.
+While _Policies_ are rules local to any node, _Bitcoin Rules_ and _Consensus Rules_ are global and must be obeyed by all nodes. _Bitcoin Rules_ are immutable while _Consensus Rules_ can change over time.
+
+Note that both _Bitcoin_ and _Consensus Rules_ must be honoured by all miners because otherwise this can lead to increased network load, unfair banning, selfish mining or even a fork in the worst case. For e.g., transactions may be rejected according to local policies, but they need to be accepted during block verification according to consensus rules. A relaying peer may not be banned if not honouring the local policy as long as it honours the consensus limits.
 
 *   1 [\-genesisactivationheight=&lt;n&gt;](#genesisactivationheightltngt-wiki-anchor)
 *   2[Maximum Coinbase ScriptSig Size = 100B](#ConsensusLimits-MaximumCoinbaseScriptSigSize=100B)
