@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2020 Bitcoin Association
+# Copyright (c) 2022 Bitcoin Association
 # Distributed under the Open BSV software license, see the accompanying file LICENSE.
 
 import re
@@ -13,13 +13,7 @@ filelink = re.sub(".md$","",filelink)
 lowername = re.sub(".md$","",filename)
 lowername = lowername.lower()
 
-nodeconfigurationfile = sys.argv[2]
-
-#sys.stderr.write("filelink:" + filelink + '\n')
-
-
 targets = {}
-indexlines = []
 
 with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
  
@@ -85,7 +79,6 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
             line
             )
 
-        # remove
         # replace confluence header links with github header links to fix the TOC
         toc_entry = re.search( r"[\[]([^]]+)[\]][(][#]"+ filelink + r"-(.+)[)]", line)
         if toc_entry:
@@ -112,21 +105,10 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
                 #sys.stderr.write("t:" + t +  '\n')
                 tmp_line = line
                 line = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [{}](#{})".format(s,t), tmp_line)
-                indexline = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [[{}]|{}#{}]]".format(s,lowername,t), tmp_line)
-                if r'[[\-' in indexline:
-                    indexline = re.sub('^[^[]*','',indexline)
-                    indexline = indexline + '  '
-                    indexlines.append(indexline)
+                indexline = re.sub( r"[\[][^]]+[\]][(][#][^-]*-.*[)]", " [[{}|{}#{}]]".format(s,lowername,t), tmp_line)
 
                 #sys.stderr.write("line:" + line + '\n')
                 targets[s] = t
 
-        #all_lines.append(line)
         print(line)
-
-if indexlines:
-    with open(nodeconfigurationfile, 'a') as f:
-        for line in indexlines: 
-            f.write(line)
-            f.write('\n')
 

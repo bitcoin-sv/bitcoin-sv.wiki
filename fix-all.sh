@@ -1,23 +1,33 @@
 #!/bin/bash
 
-echo Alphabetical Index of Configuration Options > Node-Configuration-Index.md
-
-# fix the urls
+# fix the url formats
 for f in *.md
 do
-    ./fix-urls.py $f Node-Configuration-Index.md
+    ./fix-urls.py $f
 done
+
+# fix home
+./fix-home.py
 
 # fix the sidebar
 ./fix-sidebar.sh
 rm *.bak
 
-cat Node-Configuration-Index.md | sort > tmp.md
-mv tmp.md   Node-Configuration-Index.md 
+# fix alphabetical index of options
+ ./fix-index.py  \
+	Fee-Options.md \
+	Mempool-Options.md \
+	Other-Configuration-Options.md \
+	Connection-Options.md \
+	Double-Spend-Detection.md \
+	Other-Configuration-Options.md \
+	Relaying-Options.md \
+	Wallet.md \
+	Consensus-Limits.md \
+	RPC.md \
+	ZMQ-Options.md \
+	MinerID-Options.md 
 
-echo "*   [[Node-Configuration-Index|Node-Configuration-Index]]" > tmp.md
-cat Node-Configuration.md >> tmp.md
-mv tmp.md Node-Configuration.md
 
 
 
