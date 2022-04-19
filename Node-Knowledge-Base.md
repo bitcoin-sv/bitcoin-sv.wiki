@@ -4,8 +4,8 @@
 *   2[Replay Protection](#NodeKnowledgeBase-ReplayProtection)
 *   3[Out of memory](#NodeKnowledgeBase-Outofmemory)
 *   4[Block Withholding Attacks](#NodeKnowledgeBase-BlockWithholdingAttacks)
-*   5[Unable to complete Initial Block Download (IBD)](#NodeKnowledgeBase-UnabletocompleteInitialBlockDownload(IBD))
-    *   5.1[Configuration issues](#NodeKnowledgeBase-Configurationissues)
+*   5[Stuck at block XXXXXX](#NodeKnowledgeBase-StuckatblockXXXXXX)
+    *   5.1[Configuration issues](#NodeKnowledgeBase-Configuration-issues)
     *   5.2[Inadequate Network Performance](#NodeKnowledgeBase-InadequateNetworkPerformance)
     *   5.3[Insufficient Disk Space](#NodeKnowledgeBase-InsufficientDiskSpace)
     *   5.4[Insufficient Memory](#NodeKnowledgeBase-InsufficientMemory)
@@ -14,6 +14,7 @@
 *   7["Missing" Transactions](#NodeKnowledgeBase-"Missing"Transactions)
 *   8[Block Errors](#NodeKnowledgeBase-BlockErrors)
     *   8.1[Database errors](#NodeKnowledgeBase-Databaseerrors)
+    *   8.2[Unable to get Hex-Dump of Block](#NodeKnowledgeBase-UnabletogetHex-DumpofBlock)
 *   9 [Pruning](#Pruning-wiki-anchor)
 *   10[Data transactions rejected because it exceeds CHECKSIG limit.](#NodeKnowledgeBase-DatatransactionsrejectedbecauseitexceedsCHECKSIGlimit.)
 *   11[Safe Mode](#NodeKnowledgeBase-SafeMode)
@@ -69,12 +70,12 @@ Block Withholding Attacks
 
 The BSV blockchain has experienced attacks in the past, however measures are now in place to respond to these attacks. Further information can be found at [http://bitcoinsv.io](http://bitcoinsv.io).
 
-Unable to complete Initial Block Download (IBD)
------------------------------------------------
+Stuck at block XXXXXX
+---------------------
 
 See [https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues](https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues)
 
-Most issues related to IBD are the result of insufficiently powerful system, not enough available disk space, or configuration issues.
+Most issues related to IBD/stuck blocks are the result of insufficiently powerful system, not enough available disk space, or configuration issues.
 
 ### Configuration issues
 
@@ -129,6 +130,17 @@ Block Errors
 ### Database errors
 
 See [https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97)
+
+### Unable to get Hex-Dump of Block
+
+RPC-function getblock does not work for some big blocks. The error manifests in wrong content and wrong size of the hex-dump returned.
+
+Workaround is to use the REST interface. See[https://github.com/bitcoin-sv/bitcoin-sv/blob/master/doc/REST-interface.md](https://github.com/bitcoin-sv/bitcoin-sv/blob/master/doc/REST-interface.md)
+
+1.  enable the REST interface with "rest=1" in the config file, or "-rest" on the command line.
+2.  use command`wget [http://127.0.0.1:8332/rest/block/00000000000000000f4a8e63b3c8d234e69f02054a1886ebf154aadac296f7f0.bin](http://127.0.0.1:8332/rest/block/00000000000000000f4a8e63b3c8d234e69f02054a1886ebf154aadac296f7f0.bin) > 00000000000000000f4a8e63b3c8d234e69f02054a1886ebf154aadac296f7f0.bin`
+
+The file will contain the binary block.
 
 Pruning<a id=Pruning-wiki-anchor></a>
 -------
