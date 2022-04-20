@@ -77,30 +77,30 @@ See [https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues](https:
 
 Most issues related to IBD/stuck blocks are the result of insufficiently powerful system, not enough available disk space, or configuration issues.
 
-### Configuration issues
+### Configuration issues<a id=Configuration-issues-wiki-anchor></a>
 
 *   Check the excessiveblocksize is up-to date (current recommendation is 10GB = 10000000000). If the node receives a block in excess of the excessiveblocksize, the node will regard the block as invalid and it will not be added to the blockchain. The IBD (Initial Block Download) will not progress passed this block. Following log message is emitted under this condition:  
         **Message:** 'Fatal error servicing streams: Bad header format: Oversized header detected, banning peer=...'  
     Note that this is a generic log entry for oversized messages. 
 
-### Inadequate Network Performance
+### Inadequate Network Performance<a id=Inadequate-Network-Performance-wiki-anchor></a>
 
 The node (1.0.9 and below) has a hard-coded timeout for block downloads (10 mins). If a block cannot be downloaded in that time, the download times out and fails.   
 Version 1.0.10 adds a new parameter **_blockdownloadtimeoutbasepercent_\=&lt;% of 10 minutes&gt; **which allows to extend the downloading time.  
 A 4GB block requires both the source server and the network to sustain at least 56MB per second per connection. On rare occasions a new block may not found for 30 minutes or more. In that case, the size of the block will be roughly 3x the size of a standard block. If 4GB blocks become the norm, the source server _and_ network may need to sustain at least 168MB per second per connection. If your system does not meet that requirement, your node may timeout during IBD
 
-### Insufficient Disk Space
+### Insufficient Disk Space<a id=Insufficient-Disk-Space-wiki-anchor></a>
 
 The node (1.0.10 and below) uses separate threads to (a) download blocks over the network, and (b) validate the downloaded blocks. On some systems, the thread downloading the blocks may race ahead of validation, and as a result the amount of blocks on disk may exceed any pruning setting.
 
   
 
-### Insufficient Memory
+### Insufficient Memory<a id=Insufficient-Memory-wiki-anchor></a>
 
 The node (1.0.10 and below) can under some circumstances uses up to 3x the amount of memory used by a single incoming block. This behaviour manifests itself as a short-lived memory usage spike.  
 If your node crashes and does not produce a core dump (even though configured to do so), check /var/log/syslog to see if the process ran out of memory and was terminated by the OS.
 
-### Using the -loadblock option to resolve download issues with specific block
+### Using the -loadblock option to resolve download issues with specific block<a id=Using-the--loadblock-option-to-resolve-download-issues-with-specific-block-wiki-anchor></a>
 
 If you have access to another working node and your download fails at a specific block height, it is possible to copy the blkXXXXX.dat file for the specific block across to you local block repository and use the -loadblock configuration option to get the node to load the version of the block stored locally on disk rather than perform a download over the network. Note that you need to ensure that you trust the source of your blkXXXXX.dat files.  See bitcoind help for more information.
 
@@ -127,11 +127,11 @@ The mempool limits can be adjusted using the maxmempool and maxmempoolsizedisk c
 Block Errors<a id=Block-Errors-wiki-anchor></a>
 ------------
 
-### Database errors
+### Database errors<a id=Database-errors-wiki-anchor></a>
 
 See [https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97](https://www.bitpost.app/u/hashrabbit/how-to-fix-block-database-errors-when-running-a-bsv-node-E4UjN97)
 
-### Unable to get Hex-Dump of Block
+### Unable to get Hex-Dump of Block<a id=Unable-to-get-Hex-Dump-of-Block-wiki-anchor></a>
 
 RPC-function getblock does not work for some big blocks. The error manifests in wrong content and wrong size of the hex-dump returned.
 

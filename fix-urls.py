@@ -51,8 +51,10 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
         #add anchor to target
         #
 
-        if line in targets:
-            line = line + r'<a id=' + targets[line] + r'></a>'
+        line_stripped = re.sub(r'^[#]*[ ]*', '', line)
+        line_stripped = re.sub(r'[ ]*$', '', line_stripped)
+        if line_stripped in targets:
+            line = line + r'<a id=' + targets[line_stripped] + r'></a>'
 
 
 

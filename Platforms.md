@@ -50,11 +50,11 @@ CentOS 7 is no longer supported. Clients are advised to move to CentOS 8.
 
 However specific problems are discussed below  
 
-### The released bitcoind binary will not run on CentOS 7 (or Ubuntu 16.04)
+### The released bitcoind binary will not run on CentOS 7 (or Ubuntu 16.04)<a id=The-released-bitcoind-binary-will-not-run-on-CentOS-7-or-Ubuntu-1604-wiki-anchor></a>
 
 This has been the case since the v0.2.2 release. Resolved in 1.0.8 (std::thread\_local replaced by boost::thread\_specific\_ptr&lt;&gt;)
 
-### boost update is not compatible with CentOS 7 runtime on default kernel  
+### boost update is not compatible with CentOS 7 runtime on default kernel  <a id=boost-update-is-not-compatible-with-CentOS-7-runtime-on-default-kernel-wiki-anchor></a>
 
 CentOS7 uses kernel version 3.10 which is a decade old and is incompatible with later boost versions. The solution below does not involve any bitcoind modifications.
 
@@ -89,7 +89,7 @@ Mac OS<a id=Mac-OS-wiki-anchor></a>
 
 Mac OS is not a fully supported platform
 
-### Autotools build fails on mac because of missing dependency on GetRand() in libconsensus
+### Autotools build fails on mac because of missing dependency on GetRand() in libconsensus<a id=Autotools-build-fails-on-mac-because-of-missing-dependency-on-GetRand-in-libconsensus-wiki-anchor></a>
 
 Affects versions prior to 1.0.7. Users are advised to move to a later versions of SV Node.
 
