@@ -85,7 +85,7 @@ with fileinput.FileInput(filename, inplace = True, backup ='.bak') as f:
             g = toc_entry.groups()
             s = g[0]
             t = re.sub(' ','',s)
-            tt = re.sub(r'\\', '', s)
+            tt = re.sub(r'\\', '', t)
             #sys.stderr.write('\n')
             #sys.stderr.write("s:" + s + '\n')
             #sys.stderr.write("t:" + t + '\n')

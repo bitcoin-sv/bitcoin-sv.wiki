@@ -8,6 +8,7 @@ done
 
 # fix home
 ./fix-home.py
+./fix-node-configuration.py
 
 # fix the sidebar
 ./fix-sidebar.sh
