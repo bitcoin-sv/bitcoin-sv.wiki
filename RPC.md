@@ -5,7 +5,7 @@
 *   5 [\-rpcuser=&lt;user&gt;](#rpcuserltusergt-wiki-anchor)
 *   6 [\-rpcpassword=&lt;pw&gt;](#rpcpasswordltpwgt-wiki-anchor)
 *   7 [\-rpcauth=&lt;userpw&gt;](#rpcauthltuserpwgt-wiki-anchor)
-*   8[&lt;userpw&gt; comes in the format: &lt;USERNAME&gt;:&lt;SALT&gt;$&lt;HASH&gt;. A](#RPC-&lt;userpw&gt;comesintheformat:&lt;USERNAME&gt;:&lt;SALT&gt;$&lt;HASH&gt;.A)
+*   8 [&lt;userpw&gt; comes in the format: &lt;USERNAME&gt;:&lt;SALT&gt;$&lt;HASH&gt;. A](#ltuserpwgt-comes-in-the-format-ltUSERNAMEgtltSALTgtltHASHgt-A-wiki-anchor)
 *   9 [\-rpcport=&lt;port&gt;](#rpcportltportgt-wiki-anchor)
 *   10 [\-rpcallowip=&lt;ip&gt;](#rpcallowipltipgt-wiki-anchor)
 *   11 [\-magicbytes=&lt;hexcode&gt;](#magicbyteslthexcodegt-wiki-anchor)
@@ -52,7 +52,7 @@ Password for JSON-RPC connections
 
 Username and hashed password for JSON-RPC connections. The field
 
-&lt;userpw&gt; comes in the format: &lt;USERNAME&gt;:&lt;SALT&gt;$&lt;HASH&gt;. A
+&lt;userpw&gt; comes in the format: &lt;USERNAME&gt;:&lt;SALT&gt;$&lt;HASH&gt;. A<a id=ltuserpwgt-comes-in-the-format-ltUSERNAMEgtltSALTgtltHASHgt-A-wiki-anchor></a>
 ---------------------------------------------------------
 
 canonical python script is included in share/rpcuser. The client then connects normally using the rpcuser=&lt;USERNAME&gt;/rpcpassword=&lt;PASSWORD&gt; pair of arguments. This option can be specified multiple times

@@ -2,7 +2,7 @@
 *   2 [\-dsendpointfasttimeout=&lt;n&gt;](#dsendpointfasttimeoutltngt-wiki-anchor)
 *   3 [\-dsendpointslowtimeout=&lt;n&gt;](#dsendpointslowtimeoutltngt-wiki-anchor)
 *   4 [\-dsendpointslowrateperhour=&lt;n&gt;](#dsendpointslowrateperhourltngt-wiki-anchor)
-*   5[\-dsendpointskiplist=&lt;list of ips&gt;](#DoubleSpendDetection--dsendpointskiplist=&lt;listofips&gt;)
+*   5 [\-dsendpointskiplist=&lt;list of ips&gt;](#dsendpointskiplistltlist-of-ipsgt-wiki-anchor)
 *   6 [\-dsendpointmaxcount=&lt;n&gt;](#dsendpointmaxcountltngt-wiki-anchor)
 *   7 [\-dsattempttxnremember=&lt;n&gt;](#dsattempttxnrememberltngt-wiki-anchor)
 *   8 [\-dsattemptnumfastthreads=&lt;n&gt;](#dsattemptnumfastthreadsltngt-wiki-anchor)
@@ -31,7 +31,7 @@ Timeout in seconds for low priority communications with a double-spend reporting
 
 The allowable number of timeouts per hour on a rolling basis to a double-spend reporting endpoint before we temporarily assume that endpoint is consistently slow and direct all communications for it to the slow / low priority queue. Must be between 1 and 60 (default: 3)
 
-\-dsendpointskiplist=&lt;list of ips&gt;
+\-dsendpointskiplist=&lt;list of ips&gt;<a id=dsendpointskiplistltlist-of-ipsgt-wiki-anchor></a>
 ----------------------------------
 
 A comma separated list of IP addresses for double-spend endpoints we should skip sending notifications to. This can be useful if (for example) we are running a mAPI node locally which will already be receiving double-spend notification via ZMQ, then we don't need to also send such notifications via HTTP.

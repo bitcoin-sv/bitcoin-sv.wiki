@@ -7,7 +7,7 @@
 *   7 [\-maxtxchainvalidationbudget=&lt;n&gt;](#maxtxchainvalidationbudgetltngt-wiki-anchor)
 *   8 [\-validationclockcpu](#validationclockcpu-wiki-anchor)
 *   9 [\-blockassembler=&lt;type&gt;](#blockassemblerlttypegt-wiki-anchor)
-*   10[\-jbamaxtxnbatch=&lt;max batch size&gt;](#RelayingOptions--jbamaxtxnbatch=&lt;maxbatchsize&gt;)
+*   10 [\-jbamaxtxnbatch=&lt;max batch size&gt;](#jbamaxtxnbatchltmax-batch-sizegt-wiki-anchor)
 *   11 [\-invalidcsinterval=&lt;n&gt;](#invalidcsintervalltngt-wiki-anchor)
 *   12 [\-invalidcsfreq=&lt;n&gt;](#invalidcsfreqltngt-wiki-anchor)
 *   13 [\-blockreconstructionextratxn=&lt;n&gt;](#blockreconstructionextratxnltngt-wiki-anchor)
@@ -85,7 +85,7 @@ Use CPU time instead of wall clock time for validation duration measurement (def
 
 Set the type of block assembler to use for mining. Supported options are JOURNALING. (default: JOURNALING)
 
-\-jbamaxtxnbatch=&lt;max batch size&gt;
+\-jbamaxtxnbatch=&lt;max batch size&gt;<a id=jbamaxtxnbatchltmax-batch-sizegt-wiki-anchor></a>
 ---------------------------------
 
 Set the maximum number of transactions processed in a batch by the journaling block assembler (default: 20000) RPC client/server options:

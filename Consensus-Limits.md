@@ -5,8 +5,8 @@ While _Policies_ are rules local to any node, _Bitcoin Rules_ and _Consensus Rul
 Note that both _Bitcoin_ and _Consensus Rules_ must be honoured by all miners because otherwise this can lead to increased network load, unfair banning, selfish mining or even a fork in the worst case. For e.g., transactions may be rejected according to local policies, but they need to be accepted during block verification according to consensus rules. A relaying peer may not be banned if not honouring the local policy as long as it honours the consensus limits.
 
 *   1 [\-genesisactivationheight=&lt;n&gt;](#genesisactivationheightltngt-wiki-anchor)
-*   2[Maximum Coinbase ScriptSig Size = 100B](#ConsensusLimits-MaximumCoinbaseScriptSigSize=100B)
-*   3[Coinbase Maturity](#ConsensusLimits-CoinbaseMaturity)
+*   2 [Maximum Coinbase ScriptSig Size = 100B](#Maximum-Coinbase-ScriptSig-Size--100B-wiki-anchor)
+*   3 [Coinbase Maturity](#Coinbase-Maturity-wiki-anchor)
 *   4 [\-maxtxsizepolicy=&lt;n&gt;](#maxtxsizepolicyltngt-wiki-anchor)
 *   5 [\-maxscriptsizepolicy=&lt;n&gt;](#maxscriptsizepolicyltngt-wiki-anchor)
 *   6 [\-maxopsperscriptpolicy=&lt;n&gt;](#maxopsperscriptpolicyltngt-wiki-anchor)
@@ -27,7 +27,7 @@ Variables:
 *   GENESIS\_ACTIVATION\_TESTNET = 1344302
 *   GENESIS\_ACTIVATION\_REGTEST = 10000
 
-Maximum Coinbase ScriptSig Size = 100B
+Maximum Coinbase ScriptSig Size = 100B<a id=Maximum-Coinbase-ScriptSig-Size--100B-wiki-anchor></a>
 --------------------------------------
 
 The maximum ScriptSig Size of a coinbase transaction output.  
@@ -35,7 +35,7 @@ Variables:
 
 *   MAX\_COINBASE\_SCRIPTSIG\_SIZE = 100B
 
-Coinbase Maturity
+Coinbase Maturity<a id=Coinbase-Maturity-wiki-anchor></a>
 -----------------
 
 Number of confirmations for a coinbase transaction to be spendable.

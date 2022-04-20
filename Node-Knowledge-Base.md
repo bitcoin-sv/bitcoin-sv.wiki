@@ -1,28 +1,28 @@
 **Contents**
 
-*   1[Blocks from BCH or BTC nodes](#NodeKnowledgeBase-BlocksfromBCHorBTCnodes)
-*   2[Replay Protection](#NodeKnowledgeBase-ReplayProtection)
-*   3[Out of memory](#NodeKnowledgeBase-Outofmemory)
-*   4[Block Withholding Attacks](#NodeKnowledgeBase-BlockWithholdingAttacks)
-*   5[Stuck at block XXXXXX](#NodeKnowledgeBase-StuckatblockXXXXXX)
-    *   5.1[Configuration issues](#NodeKnowledgeBase-Configuration-issues)
-    *   5.2[Inadequate Network Performance](#NodeKnowledgeBase-InadequateNetworkPerformance)
-    *   5.3[Insufficient Disk Space](#NodeKnowledgeBase-InsufficientDiskSpace)
-    *   5.4[Insufficient Memory](#NodeKnowledgeBase-InsufficientMemory)
-    *   5.5[Using the -loadblock option to resolve download issues with specific block](#NodeKnowledgeBase-Usingthe-loadblockoptiontoresolvedownloadissueswithspecificblock)
-*   6[Docker scripts for SV node](#NodeKnowledgeBase-DockerscriptsforSVnode)
-*   7["Missing" Transactions](#NodeKnowledgeBase-"Missing"Transactions)
-*   8[Block Errors](#NodeKnowledgeBase-BlockErrors)
-    *   8.1[Database errors](#NodeKnowledgeBase-Databaseerrors)
-    *   8.2[Unable to get Hex-Dump of Block](#NodeKnowledgeBase-UnabletogetHex-DumpofBlock)
+*   1 [Blocks from BCH or BTC nodes](#Blocks-from-BCH-or-BTC-nodes-wiki-anchor)
+*   2 [Replay Protection](#Replay-Protection-wiki-anchor)
+*   3 [Out of memory](#Out-of-memory-wiki-anchor)
+*   4 [Block Withholding Attacks](#Block-Withholding-Attacks-wiki-anchor)
+*   5 [Stuck at block XXXXXX](#Stuck-at-block-XXXXXX-wiki-anchor)
+    *   5.1 [Configuration issues](#Configuration-issues-wiki-anchor)
+    *   5.2 [Inadequate Network Performance](#Inadequate-Network-Performance-wiki-anchor)
+    *   5.3 [Insufficient Disk Space](#Insufficient-Disk-Space-wiki-anchor)
+    *   5.4 [Insufficient Memory](#Insufficient-Memory-wiki-anchor)
+    *   5.5 [Using the -loadblock option to resolve download issues with specific block](#Using-the--loadblock-option-to-resolve-download-issues-with-specific-block-wiki-anchor)
+*   6 [Docker scripts for SV node](#Docker-scripts-for-SV-node-wiki-anchor)
+*   7 ["Missing" Transactions](#Missing-Transactions-wiki-anchor)
+*   8 [Block Errors](#Block-Errors-wiki-anchor)
+    *   8.1 [Database errors](#Database-errors-wiki-anchor)
+    *   8.2 [Unable to get Hex-Dump of Block](#Unable-to-get-Hex-Dump-of-Block-wiki-anchor)
 *   9 [Pruning](#Pruning-wiki-anchor)
-*   10[Data transactions rejected because it exceeds CHECKSIG limit.](#NodeKnowledgeBase-DatatransactionsrejectedbecauseitexceedsCHECKSIGlimit.)
-*   11[Safe Mode](#NodeKnowledgeBase-SafeMode)
+*   10 [Data transactions rejected because it exceeds CHECKSIG limit.](#Data-transactions-rejected-because-it-exceeds-CHECKSIG-limit-wiki-anchor)
+*   11 [Safe Mode](#Safe-Mode-wiki-anchor)
 *   12 [Warnings](#Warnings-wiki-anchor)
-*   13[Minimum Fees](#NodeKnowledgeBase-MinimumFees)
-*   14[Bug Bounty for Website](#NodeKnowledgeBase-BugBountyforWebsite)
+*   13 [Minimum Fees](#Minimum-Fees-wiki-anchor)
+*   14 [Bug Bounty for Website](#Bug-Bounty-for-Website-wiki-anchor)
 
-Blocks from BCH or BTC nodes
+Blocks from BCH or BTC nodes<a id=Blocks-from-BCH-or-BTC-nodes-wiki-anchor></a>
 ----------------------------
 
 If a node connects to a non-BSV node, it may receive a non-BSV block. That is not desirable but does not cause any fatal issues.  To get information about connected nodes,  type the following at the command line: 
@@ -51,12 +51,12 @@ banclientua=[cashnodes.io](http://cashnodes.io)
 
 See also Replay 'Protection' below.
 
-Replay Protection
+Replay Protection<a id=Replay-Protection-wiki-anchor></a>
 -----------------
 
 &gt; We are evaluating options and consulting with Bitcoin SV miners, businesses, and the community on the approach and technical solution for adding Replay Protection to Bitcoin SV. We hope to have a proposal soon and will keep you informed.
 
-Out of memory
+Out of memory<a id=Out-of-memory-wiki-anchor></a>
 -------------
 
 If a node runs out of memory, the OS will kill the node process. To check if this is the case, check the syslog file for an entry such as that below.
@@ -65,12 +65,12 @@ If a node runs out of memory, the OS will kill the node process. To check if thi
 
 Please note that ZMQ notifications can cause out-of-memory issues if enabled without subscribers.  
 
-Block Withholding Attacks
+Block Withholding Attacks<a id=Block-Withholding-Attacks-wiki-anchor></a>
 -------------------------
 
 The BSV blockchain has experienced attacks in the past, however measures are now in place to respond to these attacks. Further information can be found at [http://bitcoinsv.io](http://bitcoinsv.io).
 
-Stuck at block XXXXXX
+Stuck at block XXXXXX<a id=Stuck-at-block-XXXXXX-wiki-anchor></a>
 ---------------------
 
 See [https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues](https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues)
@@ -104,12 +104,12 @@ If your node crashes and does not produce a core dump (even though configured to
 
 If you have access to another working node and your download fails at a specific block height, it is possible to copy the blkXXXXX.dat file for the specific block across to you local block repository and use the -loadblock configuration option to get the node to load the version of the block stored locally on disk rather than perform a download over the network. Note that you need to ensure that you trust the source of your blkXXXXX.dat files.  See bitcoind help for more information.
 
-Docker scripts for SV node
+Docker scripts for SV node<a id=Docker-scripts-for-SV-node-wiki-anchor></a>
 --------------------------
 
 Docker script are available at [https://github.com/bitcoin-sv/docker-sv](https://github.com/bitcoin-sv/docker-sv). Non-standard docker scripts are not supported.  
 
-"Missing" Transactions
+"Missing" Transactions<a id=Missing-Transactions-wiki-anchor></a>
 ----------------------
 
 If a node is low on memory, the node may evict a transaction from the mempool and replace it with a transaction with higher fees. Eviction means that transaction is lost and must be resubmitted to the node.
@@ -124,7 +124,7 @@ If a transaction is evicted and MEMPOOL logging is enabled, a message like the f
 
 The mempool limits can be adjusted using the maxmempool and maxmempoolsizedisk config options (not recommended)
 
-Block Errors
+Block Errors<a id=Block-Errors-wiki-anchor></a>
 ------------
 
 ### Database errors
@@ -167,7 +167,7 @@ The possible settings for pruning are:
 1 = allow manual pruning via RPC  
 n = automatically prune block files to stay under the specified target size in MB
 
-Data transactions rejected because it exceeds CHECKSIG limit.
+Data transactions rejected because it exceeds CHECKSIG limit.<a id=Data-transactions-rejected-because-it-exceeds-CHECKSIG-limit-wiki-anchor></a>
 -------------------------------------------------------------
 
 Transaction can be used to save arbitrary data to the blockchain; the potentially binary data is placed in the script behing an OP\_RETURN. i.e. the script for a data transaction looks like
@@ -181,7 +181,7 @@ If a node has set a particularly low value for _**maxtxsigopscountspolicy**_ and
 
 OP\_FALSE OP\_RETURN OP\_INVALIDOPCODE &lt;arbitrary binary data&gt;
 
-Safe Mode
+Safe Mode<a id=Safe-Mode-wiki-anchor></a>
 ---------
 
 If a node believes it has detected a potential attack, the node will enter safe mode, and the wallet RPCs (e.g. getbalance) will be disabled as a protective measure. At this point a miner should stay alert and be prepared for manual intervention. He may be required to invalidate an attackers block for e.g. It is possible but not advisable to disable safe mode at this point. Please consult the [https://bitcionsv.io](https://bitcionsv.io) documentation about safe mode.
@@ -211,7 +211,7 @@ Warnings in the log file are provided for informational and diagnostic purposes 
 *   _'&lt;n&gt; of last 100 blocks have unexpected version'_  
     The “standard” version of a block header is 02000000 but most miners use ASICBoost which uses extra bytes in the version field as a nonce.
 
-Minimum Fees
+Minimum Fees<a id=Minimum-Fees-wiki-anchor></a>
 ------------
 
 The minimum fee needed to send a transaction depends on many circumstances and to complicate matters, it is adjusted dynamically. This becomes an issue for a miner when his fees are adjusted upwards due to his node running out of memory. The node will evict transactions and increase the fees automatically to stay afloat in this case. Further consideration points:
@@ -224,7 +224,7 @@ The sender of a transaction may choose to use mAPI to negotiate guaranteed fees.
 
 See [Bitcoin SV’s transaction fee economy: Guidance for miners and application developers](https://bitcoinsv.io/2020/05/18/bitcoin-svs-transaction-fee-economy-guidance-for-miners-and-application-developers/)
 
-Bug Bounty for Website
+Bug Bounty for Website<a id=Bug-Bounty-for-Website-wiki-anchor></a>
 ----------------------
 
 &gt; The Bitcoin SV Bug Bounty Program only applies to the code for the Bitcoin SV full node implementation.  There is no bug bounty for the website ([bitcoinsv.io](http://bitcoinsv.io/)).   

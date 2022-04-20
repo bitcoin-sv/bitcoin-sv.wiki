@@ -1,4 +1,4 @@
-*   [[Node-Configuration-Index|Node-Configuration-Index]]
+*   [[Alphabetical List of Options|Parameter-Index]]  
 *   [[Consensus-Limits|Consensus-Limits]]
 *   [[Fee-Options|Fee-Options]]
 *   [[Mempool-Options|Mempool-Options]]
