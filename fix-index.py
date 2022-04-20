@@ -17,9 +17,7 @@ titles = []
 
 for inputfilename in sys.argv:
 
-    filelink = re.sub("-","",inputfilename)  # confluence file links
-    filelink = re.sub(".md$","",filelink)
-    filelink = filelink.lower()
+    filelink = re.sub(".md$","",inputfilename)
     
     with open(inputfilename, 'r') as f:
         for line in f:
