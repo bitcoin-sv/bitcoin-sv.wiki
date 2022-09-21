@@ -10,6 +10,8 @@
 Supported Platforms<a id=Supported-Platforms-wiki-anchor></a>
 ===================
 
+The hardware should satisfy the minimium system requirements. See [https://www.bitcoinsv.io/svnode#system-req](https://www.bitcoinsv.io/svnode#system-req).
+
 Generally node software more than 3 releases old is not supported. As of Dec 2021, the following versions are supported: 1.0.8, 1.0.9, 1.0.10. Users of software older than this should are advised to upgrade their software to the latest release.
 
 Binaries for Ubuntu 18.04 and CentOS 8 are available on [https://download.bitcoinsv.io/bitcoinsv/](https://download.bitcoinsv.io/bitcoinsv/).  The binaries may not work on other OS.

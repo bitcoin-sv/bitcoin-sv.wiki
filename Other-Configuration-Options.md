@@ -206,7 +206,7 @@ Set the number of script verification threads used when validating single block 
 \-scriptvalidatormaxbatchsize=&lt;n&gt;<a id=scriptvalidatormaxbatchsizeltngt-wiki-anchor></a>
 ---------------------------------
 
-Set size of script verification batch per thread (1 to 255, default![(smile)](/s/a2kwc5/8703/1helpav/_/images/icons/emoticons/smile.svg)
+Set size of script verification batch per thread (1 to 255, default![(smile)](/s/-jmb3np/8703/51k4y0/_/images/icons/emoticons/smile.svg)
 
 \-maxparallelblocks=&lt;n&gt;<a id=maxparallelblocksltngt-wiki-anchor></a>
 -----------------------

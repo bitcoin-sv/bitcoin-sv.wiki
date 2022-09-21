@@ -3,24 +3,31 @@
 *   1 [Blocks from BCH or BTC nodes](#Blocks-from-BCH-or-BTC-nodes-wiki-anchor)
 *   2 [Replay Protection](#Replay-Protection-wiki-anchor)
 *   3 [Out of memory](#Out-of-memory-wiki-anchor)
-*   4 [Block Withholding Attacks](#Block-Withholding-Attacks-wiki-anchor)
-*   5 [Stuck at block XXXXXX](#Stuck-at-block-XXXXXX-wiki-anchor)
-    *   5.1 [Configuration issues](#Configuration-issues-wiki-anchor)
-    *   5.2 [Inadequate Network Performance](#Inadequate-Network-Performance-wiki-anchor)
-    *   5.3 [Insufficient Disk Space](#Insufficient-Disk-Space-wiki-anchor)
-    *   5.4 [Insufficient Memory](#Insufficient-Memory-wiki-anchor)
-    *   5.5 [Using the -loadblock option to resolve download issues with specific block](#Using-the--loadblock-option-to-resolve-download-issues-with-specific-block-wiki-anchor)
-*   6 [Docker scripts for SV node](#Docker-scripts-for-SV-node-wiki-anchor)
-*   7 ["Missing" Transactions](#Missing-Transactions-wiki-anchor)
-*   8 [Block Errors](#Block-Errors-wiki-anchor)
-    *   8.1 [Database errors](#Database-errors-wiki-anchor)
-    *   8.2 [Unable to get Hex-Dump of Block](#Unable-to-get-Hex-Dump-of-Block-wiki-anchor)
-*   9 [Pruning](#Pruning-wiki-anchor)
-*   10 [Data transactions rejected because it exceeds CHECKSIG limit.](#Data-transactions-rejected-because-it-exceeds-CHECKSIG-limit-wiki-anchor)
-*   11 [Safe Mode](#Safe-Mode-wiki-anchor)
-*   12 [Warnings](#Warnings-wiki-anchor)
-*   13 [Minimum Fees](#Minimum-Fees-wiki-anchor)
-*   14 [Bug Bounty for Website](#Bug-Bounty-for-Website-wiki-anchor)
+*   4 [Out of memory on Docker](#Out-of-memory-on-Docker-wiki-anchor)
+*   5 [Block Withholding Attacks](#Block-Withholding-Attacks-wiki-anchor)
+*   6 [Stuck at block XXXXXX](#Stuck-at-block-XXXXXX-wiki-anchor)
+*   7 [Unable to complete Initial Block Download](#NodeKnowledgeBase-IBDUnabletocompleteInitialBlockDownload)
+    *   7.1 [Configuration issues](#Configuration-issues-wiki-anchor)
+    *   7.2 [Inadequate Network Performance - IBD](#Inadequate-Network-Performance---IBD-wiki-anchor)
+    *   7.3 [Docker Issues](#Docker-Issues-wiki-anchor)
+    *   7.4 [Insufficient Disk Space](#Insufficient-Disk-Space-wiki-anchor)
+    *   7.5 [Insufficient Memory](#Insufficient-Memory-wiki-anchor)
+    *   7.6 [Using the -loadblock option to resolve download issues with specific block](#Using-the--loadblock-option-to-resolve-download-issues-with-specific-block-wiki-anchor)
+*   8 [Docker scripts for SV node](#Docker-scripts-for-SV-node-wiki-anchor)
+*   9 ["Missing" Transactions](#Missing-Transactions-wiki-anchor)
+*   10 [Block Errors](#Block-Errors-wiki-anchor)
+    *   10.1 [Database errors](#Database-errors-wiki-anchor)
+    *   10.2 [Unable to get Hex-Dump of Block](#Unable-to-get-Hex-Dump-of-Block-wiki-anchor)
+*   11 [Pruning](#Pruning-wiki-anchor)
+*   12 [Data transactions rejected because it exceeds CHECKSIG limit.](#Data-transactions-rejected-because-it-exceeds-CHECKSIG-limit-wiki-anchor)
+*   13 [Safe Mode](#Safe-Mode-wiki-anchor)
+*   14 [Warnings](#Warnings-wiki-anchor)
+*   15 [Minimum Fees](#Minimum-Fees-wiki-anchor)
+*   16 [Faucets](#Faucets-wiki-anchor)
+*   17 [Bug Bounty for Website](#Bug-Bounty-for-Website-wiki-anchor)
+*   18 [Diagnostics](#Diagnostics-wiki-anchor)
+    *   18.1 [Mempool (rpc getrawmempool)](#Mempool-rpc-getrawmempool-wiki-anchor)
+    *   18.2 [Non-Final Mempool (rpc getrawnonfinalmempool)](#Non-Final-Mempool-rpc-getrawnonfinalmempool-wiki-anchor)
 
 Blocks from BCH or BTC nodes<a id=Blocks-from-BCH-or-BTC-nodes-wiki-anchor></a>
 ----------------------------
@@ -65,6 +72,13 @@ If a node runs out of memory, the OS will kill the node process. To check if thi
 
 Please note that ZMQ notifications can cause out-of-memory issues if enabled without subscribers.  
 
+Similarly Docker memory limits need to correcly set.
+
+Out of memory on Docker<a id=Out-of-memory-on-Docker-wiki-anchor></a>
+-----------------------
+
+Docker Containers may have been configured with a memory limit far below the host system capacity. 16GB for the Docker containers is common but not enough to run a node in the long term as big 4G sized blocks become more common.
+
 Block Withholding Attacks<a id=Block-Withholding-Attacks-wiki-anchor></a>
 -------------------------
 
@@ -73,27 +87,36 @@ The BSV blockchain has experienced attacks in the past, however measures are now
 Stuck at block XXXXXX<a id=Stuck-at-block-XXXXXX-wiki-anchor></a>
 ---------------------
 
+Please see  [[Unable to complete Initial Block Download|Node-Knowledge-Base#NodeKnowledgeBase-IBDUnabletocompleteInitialBlockDownload]] as issues with downloading blocks also manifest themselves in the IBD.
+
+Unable to complete Initial Block Download
+-----------------------------------------
+
 See [https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues](https://github.com/bitcoin-sv/bitcoin-sv/wiki/Block-download-issues)
 
-Most issues related to IBD/stuck blocks are the result of insufficiently powerful system, not enough available disk space, or configuration issues.
+Most issues related to stuck blocks and IBD (Initial Block Downloads) are the result of insufficiently powerful system, i.e. not enough available disk space, or configuration issues.
 
 ### Configuration issues<a id=Configuration-issues-wiki-anchor></a>
 
-*   Check the excessiveblocksize is up-to date (current recommendation is 10GB = 10000000000). If the node receives a block in excess of the excessiveblocksize, the node will regard the block as invalid and it will not be added to the blockchain. The IBD (Initial Block Download) will not progress passed this block. Following log message is emitted under this condition:  
+*   Check the excessiveblocksize is up-to date (current recommendation is 10GB = 10000000000). If a block is in excess of the excessiveblocksize, the node will regard the block as invalid and it will not be added to the blockchain.  
+    I.e. Blocks arriving over the network larger than the specified size with be rejected and the blockchain will stall. An IBD (Initial Block Download) will not progress passed this block.  
+    The following log message is emitted under this condition:  
         **Message:** 'Fatal error servicing streams: Bad header format: Oversized header detected, banning peer=...'  
     Note that this is a generic log entry for oversized messages. 
 
-### Inadequate Network Performance<a id=Inadequate-Network-Performance-wiki-anchor></a>
+### Inadequate Network Performance - IBD<a id=Inadequate-Network-Performance---IBD-wiki-anchor></a>
 
 The node (1.0.9 and below) has a hard-coded timeout for block downloads (10 mins). If a block cannot be downloaded in that time, the download times out and fails.   
 Version 1.0.10 adds a new parameter **_blockdownloadtimeoutbasepercent_\=&lt;% of 10 minutes&gt; **which allows to extend the downloading time.  
-A 4GB block requires both the source server and the network to sustain at least 56MB per second per connection. On rare occasions a new block may not found for 30 minutes or more. In that case, the size of the block will be roughly 3x the size of a standard block. If 4GB blocks become the norm, the source server _and_ network may need to sustain at least 168MB per second per connection. If your system does not meet that requirement, your node may timeout during IBD
+A 4GB block requires both the source server and the network to sustain at least 56MB per second per connection. On rare occasions a new block may not found for 30 minutes or more. In that case, the size of the block will be roughly 3x the size of a standard block. If 4GB blocks become the norm, the source server _and_ network may need to sustain at least 168MB per second per connection. If your system does not meet that requirement, your node may timeout during IBD.
+
+### Docker Issues<a id=Docker-Issues-wiki-anchor></a>
+
+Docker container memory limits have been responsible for slow IBD. If a large block arrives, the limit may be reached and the process killed.
 
 ### Insufficient Disk Space<a id=Insufficient-Disk-Space-wiki-anchor></a>
 
-The node (1.0.10 and below) uses separate threads to (a) download blocks over the network, and (b) validate the downloaded blocks. On some systems, the thread downloading the blocks may race ahead of validation, and as a result the amount of blocks on disk may exceed any pruning setting.
-
-  
+The node (_1.0.10 and below_) uses separate threads to (a) download blocks over the network, and (b) validate the downloaded blocks. On some systems, the thread downloading the blocks may race ahead of validation, and as a result the amount of blocks on disk may exceed any pruning setting.
 
 ### Insufficient Memory<a id=Insufficient-Memory-wiki-anchor></a>
 
@@ -108,6 +131,8 @@ Docker scripts for SV node<a id=Docker-scripts-for-SV-node-wiki-anchor></a>
 --------------------------
 
 Docker script are available at [https://github.com/bitcoin-sv/docker-sv](https://github.com/bitcoin-sv/docker-sv). Non-standard docker scripts are not supported.  
+
+Note that docker container memory limits have been responsible for slow IBD. If a large block arrives, the limit may be reached and the process killed.
 
 "Missing" Transactions<a id=Missing-Transactions-wiki-anchor></a>
 ----------------------
@@ -145,7 +170,11 @@ The file will contain the binary block.
 Pruning<a id=Pruning-wiki-anchor></a>
 -------
 
-The node storage requirements can be reduced by enabling pruning via the -prune configuration option The node then attempts to keep storage below the specified value (in MB) by only keeping the newest blocks on disk. If pruning is enabled, the _pruneblockchain_ RPC function can be called to delete specific blocks.
+The first time a node is run, it downloads all the blocks in the BSV blockchain (which starts with the original BTC Genesis block). The Initial Block Download (IBD) can be time consuming and take a number of days, however the process cannot be cut short. Downloading and validating the blocks (which includes validating the transactions in the blocks) is the proof that the blockchain on disk is built up from the Genesis block using PoW, and is an unadulterated copy of the BSV blockchain.
+
+The blocks can be found in the _blocks_ subdirectory of the bitcoin home directory, each file corresponds to one block. E.g. The file BLOCK752827 corresponds to block 752827.
+
+The node storage requirements can be reduced by enabling pruning via the -prune configuration option The node then attempts to keep storage below the specified value (in MB) by only keeping the newest blocks on disk. If pruning is enabled, the _pruneblockchain_ RPC function can also be called to delete specific blocks.
 
 The node (1.0.10 and below) may not obey pruning target during IBD (this is currently by design). 
 
@@ -186,6 +215,14 @@ Safe Mode<a id=Safe-Mode-wiki-anchor></a>
 
 If a node believes it has detected a potential attack, the node will enter safe mode, and the wallet RPCs (e.g. getbalance) will be disabled as a protective measure. At this point a miner should stay alert and be prepared for manual intervention. He may be required to invalidate an attackers block for e.g. It is possible but not advisable to disable safe mode at this point. Please consult the [https://bitcionsv.io](https://bitcionsv.io) documentation about safe mode.
 
+Note that invalidating a block via rpc will pull the node out of safe mode.
+
+safe-mode can be disabled (RPC functionality restored) by putting the **_disablesafemode_** configuration setting to 1 and restarting the node. It is recommended that this is NOT done, except in extreme circumstances. If this option is set, the node becomes vulnerable to Withholding Attacks.
+
+In _exceptional_ circumstances it is possible that safe mode may be triggered by the presence of a valid fork (currently needs to be at least 3 blocks long by default). Once this happens, the node will remain in safe-mode until the main branch is considerably longer than the fork (default is 72 blocks). If this case, it is possible to leave safe-mode by invalidating a fork by calling the _**ignoresafemodeforblock**_ RPC however it is may be unclear which branch of the blockchain will 'win' and which branch should be ignored.
+
+  
+
 Warnings<a id=Warnings-wiki-anchor></a>
 --------
 
@@ -224,9 +261,25 @@ The sender of a transaction may choose to use mAPI to negotiate guaranteed fees.
 
 See [Bitcoin SV’s transaction fee economy: Guidance for miners and application developers](https://bitcoinsv.io/2020/05/18/bitcoin-svs-transaction-fee-economy-guidance-for-miners-and-application-developers/)
 
+Faucets<a id=Faucets-wiki-anchor></a>
+-------
+
+Try [https://testnet.satoshisvision.network/](https://testnet.satoshisvision.network/).
+
 Bug Bounty for Website<a id=Bug-Bounty-for-Website-wiki-anchor></a>
 ----------------------
 
 &gt; The Bitcoin SV Bug Bounty Program only applies to the code for the Bitcoin SV full node implementation.  There is no bug bounty for the website ([bitcoinsv.io](http://bitcoinsv.io/)).   
 &gt; 
 &gt; We certainly appreciate any found vulnerability on the website being reported to us. But as we use largely off the shelf products for the website and the website is informational in nature (and is not the implementing code for Bitcoin SV), the Bug Bounty Program does not apply to the website.
+
+Diagnostics<a id=Diagnostics-wiki-anchor></a>
+-----------
+
+### Mempool (rpc getrawmempool)<a id=Mempool-rpc-getrawmempool-wiki-anchor></a>
+
+getrawmempool answers a list of transaction id's in the mempool. Non final transactions are not in this list.
+
+### Non-Final Mempool (rpc getrawnonfinalmempool)<a id=Non-Final-Mempool-rpc-getrawnonfinalmempool-wiki-anchor></a>
+
+getrawnonfinalmempool answers a list of transaction id's of the non final transactions.

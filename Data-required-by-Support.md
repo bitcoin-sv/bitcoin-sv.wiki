@@ -15,7 +15,7 @@ In addition to a description of the problem, the following information should be
 2.  OS + version.  
       
     
-3.  The machine specification. The machine should satisfy the minimium system requirements. See [https://bitcoinsv.io/documentation/miners/system-requirements/](https://bitcoinsv.io/documentation/miners/system-requirements/).  
+3.  The machine specification. The machine should satisfy the minimium system requirements. See [https://www.bitcoinsv.io/svnode#system-req](https://www.bitcoinsv.io/svnode#system-req).  
       
     
 4.  The node log file (must cover the incident and possibly some time either side of the incident).  
